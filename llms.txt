@@ -1,0 +1,10 @@
+# Writing AI-Readable Docs
+
+> This guide provides technical writers with best practices for structuring and writing AI-readable docs.
+
+By Lutfi Shoufi, Technical Writer. Published December 28, 2026. The guide covers content structure, writing practices, AI-accessible formats, and testing docs for AI retrieval.
+
+## Guide
+
+- [Writing AI-Readable Docs](index.md): Full Markdown guide with 14 recommendations, examples, and a checklist.
+- [Writing AI-Readable Docs (HTML)](index.html): Web version of the same guide.

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing AI-Readable Docs</title>
+  <meta name="description" content="This guide provides technical writers with best practices for structuring and writing AI-readable docs.">
+  <meta name="author" content="Lutfi Shoufi">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this guide">
+  <link rel="describedby" href="llms.txt" type="text/plain">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #202124;
+  --muted: #535b65;
+  --blue: #315c85;
+  --green: #24653e;
+  --red: #a42b32;
+  --rule: #d8dde2;
+}
+* { box-sizing: border-box; }
+html { background: #fff; scroll-behavior: auto; }
+body { margin: 0; background: #fff; color: var(--ink); font: 18px/1.6 Aptos, Arial, sans-serif; }
+main { max-width: 800px; margin: 0 auto; padding: 48px 0 72px; width: calc(100% - 64px); overflow-wrap: break-word; }
+h1, h2, h3 { font-family: "Aptos Display", Aptos, Arial, sans-serif; color: #16191c; font-weight: 600; line-height: 1.25; }
+h1 { font-size: 36px; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 52px 0 16px; scroll-margin-top: 24px; }
+h3 { font-size: 18px; margin: 0 0 9px; }
+p { margin: 0 0 16px; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:visited { color: #405674; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.byline { font-size: 16px; color: var(--ink); margin-bottom: 28px; }
+.formats-label { margin-bottom: 4px; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 28px 0; }
+hr + section h2 { margin-top: 0; }
+ul, ol { padding-left: 1.45em; margin: 0 0 18px; }
+li { padding-left: .15em; margin-bottom: 5px; }
+li:last-child { margin-bottom: 0; }
+.toc { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 20px 0; margin-top: 26px; }
+.toc-title { font-weight: 600; margin-bottom: 8px; }
+.toc ul { margin: 0; }
+.toc li { margin-bottom: 4px; }
+code, pre { font-family: Consolas, "Courier New", monospace; }
+code { font-size: .89em; color: #283849; }
+:not(pre) > code { background: #f0f1f3; padding: 0.1em 0.3em; border-radius: 3px; }
+a code { font: inherit; color: inherit; background: transparent; padding: 0; border-radius: 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f5f6; border: 1px solid #dee1e5; padding: 16px 18px; margin: 0 0 18px; line-height: 1.55; font-size: 15px; }
+pre code { font-size: inherit; color: inherit; }
+.callout { border-left: 3px solid var(--blue); padding: 2px 0 2px 16px; margin: 20px 0; }
+.callout p { margin: 0; }
+.example { border: 2px solid; border-radius: 4px; padding: 16px 18px; margin: 16px 0; background: #fff; }
+.example.good { border-color: #8baa94; }
+.example.poor { border-color: #cb9598; }
+.example.good h3 { color: var(--green); }
+.example.poor h3 { color: var(--red); }
+.example-icon { display: inline-block; margin-right: 8px; font-family: Arial, sans-serif; }
+.example p:last-child, .example pre:last-child { margin-bottom: 0; }
+.example pre { padding: 12px; }
+figure { margin: 0 0 8px; }
+.example img { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 0 12px; border: 1px solid var(--rule); }
+figcaption, .image-detail { font-size: 16px; line-height: 1.5; }
+figcaption { margin-bottom: 8px; }
+.checklist { padding: 0 0 0 24px; list-style: none; }
+.checklist li { margin-bottom: 10px; padding: 0; }
+.checklist label { display: flex; align-items: baseline; gap: 12px; cursor: pointer; }
+.checklist input { flex: 0 0 17px; width: 17px; height: 17px; margin: 0; accent-color: var(--blue); align-self: flex-start; margin-top: .38em; }
+.checklist span { min-width: 0; }
+.back-to-top { margin-top: 28px; margin-bottom: 0; font-size: 16px; text-align: center; }
+@media (max-width: 600px) {
+  main { width: calc(100% - 36px); padding: 28px 0 48px; }
+  body { font-size: 17px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 23px; margin-top: 40px; }
+  pre { padding: 12px; font-size: 14px; }
+  .example { padding: 12px; }
+}
+@media print {
+  main { width: 100%; max-width: none; padding: 0; }
+  body { font-size: 11pt; }
+  h2, h3 { break-after: avoid; }
+  .example, .callout, figure { break-inside: avoid; }
+  a { color: inherit; }
+}
+  </style>
+</head>
+<body>
+<main id="top">
+<header>
+<h1>Writing AI-Readable Docs</h1>
+<p class="byline">By Lutfi Shoufi, Technical Writer<br><time datetime="2026-12-28">Published December 28, 2026</time></p>
+<p><strong>Summary:</strong> This guide provides technical writers with best practices for structuring and writing AI-readable docs.</p>
+<p class="formats-label">AI-accessible formats:</p>
+<ul>
+<li><a href="llms.txt">Overview of this guide in <code>llms.txt</code></a></li>
+<li><a href="index.md">Markdown version of this guide</a></li>
+</ul>
+</header>
+<hr>
+<p>AI consumes docs differently than human readers. So, what works well for human readers may not always work for AI agents and large language models (LLMs).</p>
+<p>While many traditional technical writing practices are already AI-ready, they should be supplemented with practices specific to how AI systems retrieve and process content.</p>
+<p>Below are some tips to help you get started with writing AI-friendly docs. They’re not exhaustive but serve as a starting point for optimizing your docs for AI.</p>
+<nav class="toc" aria-labelledby="toc-label">
+<p class="toc-title" id="toc-label">On this page</p>
+<ul>
+<li><a href="#provide-a-markdown-md-version-of-each-page">Provide a Markdown (<code>.md</code>) version of each page</a></li>
+<li><a href="#add-an-llmstxt-file-to-your-docs">Add an <code>llms.txt</code> file to your docs</a></li>
+<li><a href="#include-explicit-markers-for-ai">Include explicit markers for AI</a></li>
+<li><a href="#write-procedures-that-ai-agents-can-execute">Write procedures that AI agents can execute</a></li>
+<li><a href="#write-in-self-contained-chunks">Write in self-contained chunks</a></li>
+<li><a href="#rethink-your-information-architecture">Rethink your information architecture</a></li>
+<li><a href="#complement-visual-aids-with-text">Complement visual aids with text</a></li>
+<li><a href="#provide-clear-context">Provide clear context</a></li>
+<li><a href="#use-descriptive-hierarchical-headings">Use descriptive, hierarchical headings</a></li>
+<li><a href="#organize-content-around-distinct-topics">Organize content around distinct topics</a></li>
+<li><a href="#be-clear-and-concise">Be clear and concise</a></li>
+<li><a href="#structure-your-content-consistently">Structure your content consistently</a></li>
+<li><a href="#consider-adding-an-faq-section">Consider adding an FAQ section</a></li>
+<li><a href="#test-your-docs-for-ai-retrieval">Test your docs for AI retrieval</a></li>
+<li><a href="#checklist">Checklist</a></li>
+</ul>
+</nav>
+<section aria-labelledby="provide-a-markdown-md-version-of-each-page"><h2 id="provide-a-markdown-md-version-of-each-page">Provide a Markdown (<code>.md</code>) version of each page</h2>
+<p>Most docs sites have traditionally been built using HTML and CSS and contain elements such as navigation bars, icons, and other interface components. While useful for human readers, these elements can introduce unnecessary noise when AI retrieves content.</p>
+<p>AI systems have limits on how much information they can process at a time, measured in tokens (units of text). Providing a clean Markdown version of each page reduces this noise and makes relevant content easier for AI to process.</p>
+<p>You don&#x27;t have to replace your existing HTML docs. Instead, provide a clean Markdown version of each page alongside its HTML counterpart.</p>
+<aside class="callout"><p>To learn more about Markdown, go to: <a href="https://www.markdownguide.org/">https://www.markdownguide.org/</a></p></aside>
+</section>
+<section aria-labelledby="add-an-llmstxt-file-to-your-docs"><h2 id="add-an-llmstxt-file-to-your-docs">Add an <code>llms.txt</code> file to your docs</h2>
+<p>Picture a table of contents that acts as a structured overview of your docs. An <code>llms.txt</code> file performs a very similar function, except that it’s targeted at AI agents and LLMs that consume your docs.</p>
+<p>An <code>llms.txt</code> file can contain the following components, presented in Markdown syntax:</p>
+<ul>
+<li>Site title</li>
+<li>Summary</li>
+<li>Base URL (optional)</li>
+<li>Additional context</li>
+<li>Section headings</li>
+<li>Resource links</li>
+</ul>
+<p>Example:</p>
+<pre><code># Online Banking Help Center
+
+&gt; Documentation for personal banking customers using the online banking platform.
+
+Base URL: https://example.com/docs/
+
+This documentation covers personal banking accounts only. Business and corporate accounts are outside its scope.
+
+## Account management
+
+- [Open an account](open-account.md): Account registration requirements and instructions.
+- [Update personal information](update-profile.md): Manage contact and profile information.
+
+## Payments and transfers
+
+- [Transfer money](transfer-money.md): Send money between bank accounts.
+- [Pay a bill](pay-bill.md): Make and schedule bill payments.
+
+## Security
+
+- [Reset your password](reset-password.md): Recover access to your account.
+- [Enable two-factor authentication](enable-2fa.md): Set up an additional layer of account security.</code></pre>
+<p>Place the <code>llms.txt</code> file in your site&#x27;s root directory.</p>
+<p>Although not all AI agents automatically look for an <code>llms.txt</code> file, it can help those that do – or those that are prompted to do so – locate and retrieve relevant content from your docs.</p>
+<aside class="callout"><p>To learn more about the <code>llms.txt</code> specification, go to: <a href="https://llmstxt.org/">https://llmstxt.org/</a></p></aside>
+</section>
+<section aria-labelledby="include-explicit-markers-for-ai"><h2 id="include-explicit-markers-for-ai">Include explicit markers for AI</h2>
+<p>Adding explicit markers to your pages can help AI navigate and interpret your docs. For example, placing a link to your <code>llms.txt</code> file near the top of each page makes it easier to discover, particularly when only part of the page is retrieved.</p>
+<p>You can also use content type labels and metadata to provide additional context. For example, labelling a page with <code>Content Type: Troubleshooting Guide</code> can help AI understand that the page is intended to diagnose and resolve an issue.</p>
+</section>
+<section aria-labelledby="write-procedures-that-ai-agents-can-execute"><h2 id="write-procedures-that-ai-agents-can-execute">Write procedures that AI agents can execute</h2>
+<p>When writing how-to guides, account for the possibility that AI agents may be prompted to perform the documented tasks rather than simply explain them.</p>
+<p>To make your procedures executable, provide clear actions and expected outcomes at key steps. This helps AI agents determine whether an action was successful and when to proceed to the next step.</p>
+<div class="example good"><h3><span class="example-icon" aria-hidden="true">✓</span>Good example</h3>
+<p>Select the <strong>Add All Users</strong> option. Verify that the “All users successfully added” confirmation message appears before proceeding.</p>
+</div>
+<div class="example poor"><h3><span class="example-icon" aria-hidden="true">✕</span>Poor example</h3>
+<p>Select the <strong>Add All Users</strong> option.</p>
+</div>
+<p>The good example provides a way for the AI agent to verify that a step was successful before proceeding.</p>
+<p>The poor example specifies only the action to perform, leaving the AI with incomplete guidance.</p>
+</section>
+<section aria-labelledby="write-in-self-contained-chunks"><h2 id="write-in-self-contained-chunks">Write in self-contained chunks</h2>
+<p>Because of how AI retrieves information, organize your docs into self-contained chunks, each focused on a single topic. Each page and its sections should make sense when read independently.</p>
+<p>If a section relies on information elsewhere in your docs, AI may miss important context and generate an incomplete response for the user.</p>
+<div class="example good"><h3><span class="example-icon" aria-hidden="true">✓</span>Good example</h3>
+<p>To add a new payee, click (or tap) the <strong>New Payee</strong> button. Enter the required payee details (payee name and account number), then click (or tap) the <strong>Save</strong> button.</p>
+</div>
+<div class="example poor"><h3><span class="example-icon" aria-hidden="true">✕</span>Poor example</h3>
+<p>To do this, click (or tap) <strong>New Payee</strong>. Enter the details mentioned above, then click (or tap) <strong>Save</strong>.</p>
+</div>
+<p>The good example explicitly states the task and the information required to complete it.</p>
+<p>The poor example relies on context that may not be retrieved.</p>
+</section>
+<section aria-labelledby="rethink-your-information-architecture"><h2 id="rethink-your-information-architecture">Rethink your information architecture</h2>
+<p>Restructuring your existing docs for AI readers may require you to rethink your information architecture. As a starting point, consider:</p>
+<ul>
+<li>Organizing pages around distinct topics and tasks.</li>
+<li>Using distinct, descriptive page titles.</li>
+<li>Avoiding reliance solely on visual navigation to convey content hierarchy.</li>
+<li>Including clear cross-references to related topics.</li>
+</ul>
+<div class="example good"><h3><span class="example-icon" aria-hidden="true">✓</span>Good example</h3>
+<p>Security Configuration for Personal Banking Accounts</p>
+</div>
+<div class="example poor"><h3><span class="example-icon" aria-hidden="true">✕</span>Poor example</h3>
+<p>Security Configuration</p>
+</div>
+<p>The good example provides a descriptive, unambiguous page title that clearly establishes the scope of the content.</p>
+<p>The poor example lacks specificity and may lead AI to retrieve irrelevant content or generate an incorrect or potentially harmful response.</p>
+</section>
+<section aria-labelledby="complement-visual-aids-with-text"><h2 id="complement-visual-aids-with-text">Complement visual aids with text</h2>
+<p>When using visuals such as screenshots or GIFs, provide accompanying text near each visual. Each screenshot should, for example, be accompanied by a descriptive caption. Also, provide alt text for all informative visuals throughout your docs.</p>
+<p>Depending on the complexity of the visual, AI may not be able to extract all relevant information from it. All key information and procedural steps should therefore be presented in text as the primary medium.</p>
+<div class="example good"><h3><span class="example-icon" aria-hidden="true">✓</span>Good example</h3>
+<figure><img src="images/new-payee.png" alt="New Payee form highlighting the Payee Name, Account Number, and optional Message fields, as well as the Save button." width="1374" height="1145"><figcaption><strong>Caption:</strong> Entering payee details in the <strong>New Payee</strong> form.</figcaption></figure>
+<p class="image-detail"><strong>Alt text:</strong> New Payee form highlighting the Payee Name, Account Number, and optional Message fields, as well as the Save button.</p>
+</div>
+<div class="example poor"><h3><span class="example-icon" aria-hidden="true">✕</span>Poor example</h3>
+<img src="images/new-payee.png" alt="" width="1374" height="1145">
+<p class="image-detail"><strong>Caption:</strong> None</p>
+<p class="image-detail"><strong>Alt text:</strong> None</p>
+</div>
+<p>The good example provides both a descriptive caption and alt text, helping AI understand the purpose and contents of the screenshot even if it cannot interpret the image itself.</p>
+<p>The poor example provides neither and relies entirely on the visual to convey information.</p>
+</section>
+<section aria-labelledby="provide-clear-context"><h2 id="provide-clear-context">Provide clear context</h2>
+<p>To reduce the risk of AI missing or misinterpreting the context of retrieved content, make the following explicit throughout your docs:</p>
+<ul>
+<li>Scope</li>
+<li>Intended audience</li>
+<li>Prerequisites</li>
+<li>Exceptions</li>
+<li>Limitations</li>
+</ul>
+<p>Include a concise summary at the top of <em>each</em> page. This gives AI immediate context about what the page covers before it processes the detailed content.</p>
+</section>
+<section aria-labelledby="use-descriptive-hierarchical-headings"><h2 id="use-descriptive-hierarchical-headings">Use descriptive, hierarchical headings</h2>
+<p>Make your headings descriptive so AI can easily identify which sections are relevant to a query.</p>
+<p>Another tip is to use <em>hierarchical</em> headings (<code>H1</code>, <code>H2</code>, <code>H3</code>, and so on) to break your content down into different levels. Each section should focus on a single topic, with related subtopics organized under its heading.</p>
+<div class="example good"><h3><span class="example-icon" aria-hidden="true">✓</span>Good example</h3>
+<pre><code># Payments and transfers
+
+## Bill payments
+
+### Add a new payee</code></pre>
+</div>
+<div class="example poor"><h3><span class="example-icon" aria-hidden="true">✕</span>Poor example</h3>
+<pre><code># Payments, transfers, bill payments, and payee management</code></pre>
+</div>
+<p>The good example organizes content into distinct topics and subtopics, making their relationships clear.</p>
+<p>The poor example combines different topics under a single heading, making it harder for AI to identify the right section to retrieve.</p>
+</section>
+<section aria-labelledby="organize-content-around-distinct-topics"><h2 id="organize-content-around-distinct-topics">Organize content around distinct topics</h2>
+<p>Organizing your docs around distinct topics helps both AI and human readers locate relevant information.</p>
+<p>Using the previous example, all information needed to add a new payee should be contained within the <strong>Add a new payee</strong> topic, rather than scattered across unrelated sections.</p>
+</section>
+<section aria-labelledby="be-clear-and-concise"><h2 id="be-clear-and-concise">Be clear and concise</h2>
+<p>Your writing should be clear and concise for both human readers and AI.</p>
+<p>Given the limits on how much content AI can retrieve and process at a time, key information may be omitted when AI retrieves content from lengthy pages.</p>
+<p>Keep your pages focused and don&#x27;t assume that AI will infer context that may be obvious to a human reader.</p>
+<div class="example good"><h3><span class="example-icon" aria-hidden="true">✓</span>Good example</h3>
+<p>To explore more options, select <strong>More Options</strong>.</p>
+</div>
+<div class="example poor"><h3><span class="example-icon" aria-hidden="true">✕</span>Poor example</h3>
+<p>To explore more options for yourself, select <strong>More Options</strong>, which will display various options for you to review and decide which one is most ideal.</p>
+</div>
+<p>The good example communicates the same instruction in fewer words.</p>
+<p>The poor example introduces unnecessary wording without adding meaningful information.</p>
+</section>
+<section aria-labelledby="structure-your-content-consistently"><h2 id="structure-your-content-consistently">Structure your content consistently</h2>
+<p>LLMs and AI agents can process information more effectively when it is well-structured. The same applies to docs – a good content structure helps AI parse and interpret your docs more accurately.</p>
+<p>Many principles that apply to traditional technical writing also apply to writing docs for AI. These include:</p>
+<ul>
+<li>Using ordered lists for sequential steps.</li>
+<li>Using unordered lists for items that do not follow a specific sequence.</li>
+<li>Using terminology consistently.</li>
+<li>Providing clear signposting (e.g., Note, Warning, and Prerequisites).</li>
+<li>Using descriptive headings.</li>
+<li>Following the same content patterns for similar topics.</li>
+</ul>
+</section>
+<section aria-labelledby="consider-adding-an-faq-section"><h2 id="consider-adding-an-faq-section">Consider adding an FAQ section</h2>
+<p>Provide direct answers to frequently asked questions in a dedicated FAQ section.</p>
+<p>This can help AI address common user queries without having to retrieve and piece together information from multiple pages.</p>
+</section>
+<section aria-labelledby="test-your-docs-for-ai-retrieval"><h2 id="test-your-docs-for-ai-retrieval">Test your docs for AI retrieval</h2>
+<p>Once your docs are published, test whether AI tools such as ChatGPT and Claude can locate and retrieve relevant content. Submit sample user queries and assess the responses for:</p>
+<ul>
+<li><strong>Accuracy:</strong> Is the response accurate?</li>
+<li><strong>Completeness:</strong> Is the response missing any key details?</li>
+<li><strong>Relevance:</strong> Does the response address the query?</li>
+<li><strong>Faithfulness:</strong> Is the response grounded in your docs?</li>
+</ul>
+<aside class="callout"><p><strong>Tip:</strong> Depending on your organization&#x27;s policies, you can also use approved AI tools to test how they interpret your docs before publishing them.</p></aside>
+</section>
+<hr>
+<section aria-labelledby="checklist"><h2 id="checklist">Checklist</h2>
+<p>Use this checklist to review your docs for AI readiness:</p>
+<ul class="checklist">
+<li><label><input type="checkbox" name="check-1"><span>Provide a Markdown (<code>.md</code>) version of each page</span></label></li>
+<li><label><input type="checkbox" name="check-2"><span>Add an <code>llms.txt</code> file to your docs</span></label></li>
+<li><label><input type="checkbox" name="check-3"><span>Include explicit markers for AI</span></label></li>
+<li><label><input type="checkbox" name="check-4"><span>Write procedures that AI agents can execute</span></label></li>
+<li><label><input type="checkbox" name="check-5"><span>Write in self-contained chunks</span></label></li>
+<li><label><input type="checkbox" name="check-6"><span>Rethink your information architecture</span></label></li>
+<li><label><input type="checkbox" name="check-7"><span>Complement visual aids with text</span></label></li>
+<li><label><input type="checkbox" name="check-8"><span>Provide clear context</span></label></li>
+<li><label><input type="checkbox" name="check-9"><span>Use descriptive, hierarchical headings</span></label></li>
+<li><label><input type="checkbox" name="check-10"><span>Organize content around distinct topics</span></label></li>
+<li><label><input type="checkbox" name="check-11"><span>Be clear and concise</span></label></li>
+<li><label><input type="checkbox" name="check-12"><span>Structure your content consistently</span></label></li>
+<li><label><input type="checkbox" name="check-13"><span>Consider adding an FAQ section</span></label></li>
+<li><label><input type="checkbox" name="check-14"><span>Test your docs for AI retrieval</span></label></li>
+</ul>
+</section>
+<p class="back-to-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>
